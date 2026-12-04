@@ -1,0 +1,48 @@
+{
+  "report_title": "주요경제지표 · 귀금속 원가 일일보고",
+  "is_sample": false,
+  "fx_basis": "서울외국환중개 매매기준율 (USD/KRW)",
+  "krw_avg_method": "daily",
+  "trend_window": 20,
+  "metals": {
+    "gold": {
+      "name": "금 (Au)",
+      "source": "LBMA Gold Price PM",
+      "linked_product": "product1",
+      "buy_threshold_pct": 1.0,
+      "dip_threshold_pct": 1.0
+    },
+    "palladium": {
+      "name": "팔라듐 (Pd)",
+      "source": "LBMA Palladium Price PM",
+      "linked_product": "product2",
+      "buy_threshold_pct": 2.0,
+      "dip_threshold_pct": 2.0
+    }
+  },
+  "products": {
+    "product1": {
+      "name": "제품1 (PGC 기반, 금 68%)",
+      "metal": "gold",
+      "unit_label": "kg-PGC",
+      "metal_kg_per_unit": 0.68,
+      "metal_cost_share": 0.50,
+      "lag_days": 45,
+      "raw_safety_stock_days": 14,
+      "product_safety_stock_days": 0,
+      "metal_kg_per_kg_product": null
+    },
+    "product2": {
+      "name": "제품2 (팔라듐 함유)",
+      "metal": "palladium",
+      "unit_label": "kg-Pd",
+      "metal_kg_per_unit": 1.0,
+      "metal_cost_share": 0.70,
+      "lag_days": 60,
+      "raw_safety_stock_days": 30,
+      "product_safety_stock_days": 30,
+      "metal_kg_per_kg_product": 0.190476,
+      "metal_kg_per_kg_product_note": "500ml당 Pd 100g, 비중 1.05 → 500ml = 525g → 100/525 = 0.190476 kg-Pd/kg-제품"
+    }
+  }
+}
